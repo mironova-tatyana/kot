@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="output.css" rel="stylesheet">
+  <script defer src="alpine.js"></script>
+  <link rel="stylesheet" href="font-awesome/css/font-awesome.min.css">
+</head>
+<body>
+    <header x-data="{ 
+        items: ['Home', 'About Us', 'Academics', 'Academics', 'Student Life', 'Contact'],
+        is_btn: false }"
+    class="py-2 bg-amber-950 text-gray-50 ">
+    <div class="container mx-auto flex justify-between items-center relative">
+        <a href="" class="font-bold text-2xl">logo</a>
+            <nav class="gap-x-6 hidden md:flex">
+                <template x-for="item in items">
+                     <a href="" x-text="item"></a>
+                </template>
+            </nav>
+            <div class="gap-y-1 grid md:hidden" x-on:click="is_btn = !is_btn">
+                <div class="bg-amber-200 w-5 h-0.5"></div>
+                <div class="bg-gray-50 w-5 h-0.5"></div>
+                <div class="bg-amber-200 w-5 h-0.5"></div>
+            </div>
+                <div
+                x-show="is_btn"
+                class="grid absolute border border-gray-800 text-amber-900 right-0 top-12 py-2 px-4 underline">
+                    <template x-for="item in items">
+                        <a href="" x-text="item"></a>
+                    </template>
+                </div>
+    </div>
+    </header>
+
+    <main>
+        <section x-data="{
+            items: ['images/slayder/image.webp', 'images/slayder/image2.jpeg', 'images/slayder/image3.jpg'],
+            index: 0,
+
+            decriment(){
+                if(this.index <= 0)
+            {
+
+            }else{
+                this.index = this.index - 1
+            } 
+            },
+           incriment(){
+            count = this.items.length
+            if(this.index >= count-1){
+                this.index = 0
+            }else{
+                this.index = this.index + 1
+            }
+        },
+
+            timeout(){
+                setInterval(()=>
+                {
+                this.incriment()
+
+                }, 3000)
+            }
+
+
+        
+        }">
+            <h1>Slayder</h1>
+            <div x-init="timeout" class="grid grid-cols-[auto_1fr_auto] grid-rows-[600px] items-center justify-items-center text-3xl">
+                <div class=" cursor-pointer"  x-on:click="decriment"> 
+                    <i class="fa fa-angle-left" aria-hidden="true"></i>    
+                </div>
+                <div class="h-full w-full">
+                    <img x-bind:src="items[index]" alt="" class="h-full w-full object-cover">
+                </div>
+                <div class=" cursor-pointer" x-on:click="incriment"> 
+                    <i class="fa fa-angle-right" aria-hidden="true"></i>    
+                </div>
+            </div>
+            <span x-text="index"></span>
+        </section>
+    </main>
+
+
+
+</body>
+</html>
